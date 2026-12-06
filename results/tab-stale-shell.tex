@@ -2,7 +2,7 @@
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Stale telemetry, by shell, as recovered fraction rather than as a change from the clean case, over all ten staleness levels measured. The two shells run in opposite directions, which is why the pooled rows of a single table must not be read as one curve. On the training shell the learned field leads at every level tested, out to $\rImpNoCrossUpto$ slots. On the unseen shell the blind multipath split overtakes it between $\rImpCrossLo$ and $\rImpCrossHi$ slots, and leads on every unit from $\rImpCrossAllSeeds$ slots on. Bold marks the policy ahead. \emph{range} is the minimum to maximum over the $\rImpSeeds$ units of that shell, so the spread behind each median is visible rather than implied; the crossover on the unseen shell is a reversal of medians whose ranges still overlap, which is why we give the per-unit win count beside it. \emph{wins} counts the units on which the blind split is ahead.}
+\caption{Stale telemetry by shell: recovered fraction at all ten staleness levels. \emph{range}: min--max over the $\rImpSeeds$ units; \emph{wins}: units on which the blind split is ahead. Bold: policy ahead.}
 \label{supp:staleshell}
 \begin{tabular}{@{}lrrrrrc@{}}
 \toprule

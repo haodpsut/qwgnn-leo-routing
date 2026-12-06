@@ -698,11 +698,9 @@ def emit_tables_and_figure():
     open(os.path.join(PAPER, "tab-feasibility.tex"), "w").write(
         "% SINH TU repo/experiments/make_claims.py -- DUNG SUA TAY\n"
         "\\begin{table}[t]\n\\centering\\small\n"
-        "\\caption{The congestion-aware advantage measured two ways on the same configurations. "
-        "The delay column is the BPR travel-time reduction; the three loss columns are the increase "
-        "in delivered rate under three feasibility models that disagree about how multi-hop loss "
-        "compounds. Rows are bands of the offered load blind routing places on its busiest link; "
-        "median over (shell, load, seed).}\n"
+        "\\caption{Congestion-aware advantage as delay reduction (BPR) and as delivered-rate "
+        "increase under three loss models. Rows: bands of the peak offered load under blind "
+        "routing; median over (shell, load, seed).}\n"
         "\\label{tab:feasibility}\n"
         "\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\n"
         "offered load & $n$ & delay (\\%) & \\multicolumn{3}{c}{delivered rate (\\%)} \\\\\n"
@@ -732,12 +730,10 @@ def emit_tables_and_figure():
     open(os.path.join(PAPER, "tab-fair.tex"), "w").write(
         "% SINH TU repo/experiments/make_claims.py -- DUNG SUA TAY\n"
         "\\begin{table}[t]\n\\centering\\small\n"
-        "\\caption{Learned price field against blind multipath spreading, both tuned "
-        "per shell over fixed grids, eight instances each. Recovered fraction of the "
-        "blind-to-equilibrium gap. The gap column is the median of the per-instance difference, "
-        "not the difference of the medians. $\\tau$ is the decoder temperature and "
-        "$\\varepsilon$ the path-cost tolerance. The $p$ column is a two-sided sign test on the win count: with eight instances, $8/8$ is evidence and $6/8$ is not, and printing the ratio alone invites the reader to treat them alike."
-        " \\emph{Pooled:} the $264$ row here is one of the $\\clm{pooled-w264-n}$ units pooled in Sec.~\\ref{sec:pooled}, whose median $\\clm{pooled-w264-fixedtau}$ (range $\\clm{pooled-w264-lo}$--$\\clm{pooled-w264-hi}$) is the summary for that shell rather than this cell.}\n"
+        "\\caption{Learned price field against blind multipath spreading, both tuned per "
+        "shell, eight instances each: recovered fraction. Gap: median paired difference; "
+        "$p$: two-sided sign test on wins."
+        " \\emph{Pooled:} $264$ summary $\\clm{pooled-w264-fixedtau}$ ($\\clm{pooled-w264-lo}$--$\\clm{pooled-w264-hi}$), Sec.~\\ref{sec:pooled}.}\n"
         "\\label{tab:fair}\n\\begin{tabular}{@{}lrrrrrrrr@{}}\n\\toprule\n"
         "shell & \\multicolumn{3}{c}{learned} & \\multicolumn{2}{c}{blind} & gap & wins & $p$ \\\\\n"
         "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\n"
@@ -871,12 +867,7 @@ def main():
     open(OUT_TEX, "w").write(r"""% SINH TU repo/experiments/make_claims.py -- DUNG SUA TAY.
 \begin{table}[t]
 \centering\small
-\caption{Every headline number in this study and where it is derived. Recovered fraction is
-$(\mathrm{blind}-\mathrm{policy})/(\mathrm{blind}-\mathrm{UE})$; the unit of analysis is
-(shell, seed, slot) throughout, and every value is the median over those units. Blocks come from
-different experiments and are labelled with their run set: entries for the same shell and the same
-$\tau$ therefore differ between blocks, and Section~\ref{sec:pooled} pools them rather than
-picking one. Read down a block, not across blocks. $^{\ddagger}$The $396$-satellite row is not a recovered fraction: that shell has no admissible equilibrium at any iteration count we could run (Table~\ref{tab:msa}), so both policies are given as travel time relative to blind, where smaller is better and the two columns are therefore ordered the opposite way from the rows above.}
+\caption{Headline numbers and their source: median over (shell, seed, slot) units, by run set. Read down a block, not across blocks. $^{\ddagger}$Travel time relative to blind (Sec.~\ref{sec:results}).}
 \label{tab:summary}
 % ⛔ COT NHAN PHAI XUONG DONG DUOC. Voi `l` no khong bao gio xuong dong, nen mot ten
 % run set dai lam CA BANG rong ra va cot gia tri tran sang mang giua (do 27/08: toi

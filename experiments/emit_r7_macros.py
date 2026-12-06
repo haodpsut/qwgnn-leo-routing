@@ -172,18 +172,9 @@ def main():
     # ---- bang PHU LUC: duong cong day du, theo tung vo, dang MUC ----
     T2 = [r"% SINH TU repo/experiments/emit_r7_macros.py -- DUNG SUA TAY.",
           r"\begin{table}[t]", r"\centering", r"\footnotesize",
-          r"\caption{Stale telemetry, by shell, as recovered fraction rather than as a change"
-          r" from the clean case, over all ten staleness levels measured. The two shells run in"
-          r" opposite directions, which is why the pooled rows of a single table must not be"
-          r" read as one curve. On the training shell the learned field leads at every level"
-          r" tested, out to $\rImpNoCrossUpto$ slots. On the unseen shell the blind multipath"
-          r" split overtakes it between $\rImpCrossLo$ and $\rImpCrossHi$ slots, and leads on"
-          r" every unit from $\rImpCrossAllSeeds$ slots on. Bold marks the policy ahead."
-          r" \emph{range} is the minimum to maximum over the $\rImpSeeds$ units of that shell, so"
-          r" the spread behind each median is visible rather than implied; the crossover on the"
-          r" unseen shell is a reversal of medians whose ranges still overlap, which is why we"
-          r" give the per-unit win count beside it. \emph{wins} counts the units on which the"
-          r" blind split is ahead.}",
+          r"\caption{Stale telemetry by shell: recovered fraction at all ten staleness levels."
+          r" \emph{range}: min--max over the $\rImpSeeds$ units; \emph{wins}: units on which the"
+          r" blind split is ahead. Bold: policy ahead.}",
           r"\label{supp:staleshell}",
           r"\begin{tabular}{@{}lrrrrrc@{}}", r"\toprule",
           r"shell & slots & \multicolumn{2}{c}{learned} & \multicolumn{2}{c}{blind}"
@@ -222,18 +213,9 @@ def main():
     #    "clean" dat ngay dau de moi muc doc duoc tu mot goc. Truc staleness tach theo VO,
     #    vi hai vo nguoc nhau; duong cong day du o bang phu luc.
     T = [r"\begin{table}[t]", r"\centering", r"\footnotesize",
-         r"\caption{Sensitivity to imperfect network state information, the four degradations"
-         r" named by Reviewer~1. Entries are the recovered fraction itself, not a change from"
-         r" the clean case, so each row can be read on its own; the clean row is the"
-         r" reference. Median over $\rImpUnits$ (shell, seed) units for the pooled blocks,"
-         r" over the $\rImpSeeds$ seeds of one shell for the stale-telemetry block. Each"
-         r" policy routes on the state the operator \emph{believes}; travel time is measured"
-         r" on the state that actually holds. On the demand axis the blind column is constant"
-         r" by construction, since that policy does not read demand. Stale telemetry is split"
-         r" by shell because the two run in opposite directions: the learned field leads at"
-         r" every level on the training shell, and the blind split overtakes it between"
-         r" $\rImpCrossLo$ and $\rImpCrossHi$ slots on the unseen one. Bold marks the policy"
-         r" ahead.}",
+         r"\caption{Sensitivity to imperfect network state: recovered fraction, median over"
+         r" $\rImpUnits$ (shell, seed) units ($\rImpSeeds$ seeds per shell for stale"
+         r" telemetry). Bold: policy ahead.}",
          r"\label{tab:imperfect}",
          r"\begin{tabular}{@{}lrrr@{}}", r"\toprule",
          r"degradation & level & learned & blind \\", r"\midrule",

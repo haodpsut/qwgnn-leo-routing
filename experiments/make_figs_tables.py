@@ -39,19 +39,14 @@ HDR = ("%% SINH TU repo/experiments/make_figs_tables.py -- DUNG SUA TAY.\n"
 #    KHAC thi dung POOLED_NGOAI, khong duoc tro vao dai do. Mot dai gop bo sot nguon
 #    con te hon khong gop, vi no trong nhu da bao quat het -- xem docstring cua ham gop
 #    trong make_claims.py va ca nhan xet doc ngoai "lists 0.93 while claiming max 0.913".
-POOLED_TRONG = (r" \emph{Pooled:} the $264$ entry here is one of the $\clm{pooled-w264-n}$ "
-                r"units pooled in Sec.~\ref{sec:pooled}, whose median "
-                r"$\clm{pooled-w264-fixedtau}$ (range $\clm{pooled-w264-lo}$--"
-                r"$\clm{pooled-w264-hi}$) is the summary for that shell rather than this cell.")
-POOLED_NGOAI = (r" \emph{Run set:} this table is computed from its own independent set of "
-                r"seeds, which is not among the run sets pooled in Sec.~\ref{sec:pooled}; its "
-                r"$264$ entries are therefore not comparable cell by cell with those.")
+POOLED_TRONG = (r" \emph{Pooled:} $264$ summary $\clm{pooled-w264-fixedtau}$ "
+                r"($\clm{pooled-w264-lo}$--$\clm{pooled-w264-hi}$), Sec.~\ref{sec:pooled}.")
+POOLED_NGOAI = (r" \emph{Run set:} own seeds, not among the run sets pooled in "
+                r"Sec.~\ref{sec:pooled}.")
 
-CAP_BASELINES = r"""\caption{Total travel time relative to blind (lower is better; blind $=1.00$), mean over $n{=}9$ instance-seed units per split; run set \texttt{p6\_baselines}. SO and UE are references; the rest are deployable. Bold marks the best deployable policy in each row, and it changes: the learned field in distribution, the one-pass blind multipath split out of it.}"""
+CAP_BASELINES = r"""\caption{Total travel time relative to blind (lower is better), mean over $n{=}9$ units per split; run set \texttt{p6\_baselines}. Bold: best deployable policy.}"""
 PRE_BASELINES = r"""\setlength{\tabcolsep}{3pt}\footnotesize"""
-CAP_DECODE = r"""\caption{Decoder comparison: TTT relative to blind and recovered fraction of the
-blind-to-UE gain, mean $\pm$ std over $n{=}9$ units per split. The multipath decode \eqref{eq:split} closes most of the single-path
-decoding gap.""" + POOLED_NGOAI + r"}"
+CAP_DECODE = r"""\caption{Decoder comparison: travel time relative to blind and recovered fraction, mean $\pm$ std, $n{=}9$ units per split.""" + POOLED_NGOAI + r"}"
 
 
 def rd(n):
@@ -71,18 +66,9 @@ def w(name, body):
     return name
 
 
-CAP_ABLATION = r"""\caption{Operator ablation: recovered fraction of the blind-to-UE gain (mean $\pm$ std,
-$n{=}12$). The plain GCN is best out of distribution; the global quantum-walk operator
-does not help and is the most variable.""" + POOLED_NGOAI + r"}"
+CAP_ABLATION = r"""\caption{Operator ablation: recovered fraction, mean $\pm$ std, $n{=}12$.""" + POOLED_NGOAI + r"}"
 PRE_ABLATION = r""""""
-CAP_COST = r"""\caption{Per-slot routing cost in all-or-nothing ($\AoN$) shortest-path passes. The GNN adds
-one forward to two passes; UE/SO need $T$ passes. \textbf{How to read $T$:} the entry
-here is the \emph{measured cold-start} iteration count, median $14$ and $22$ on the two
-shells with range $9$--$40$ (Sec.~\ref{sec:warmstart}), which is why it is written
-$\approx 20$. It is \emph{not} the reference budget. Every UE/SO reference in this paper
-is solved at the admissibility floor $T{=}40$, and the shells differ: the training shells
-clear the test at $T{=}20$ and the $264$-shell needs $T{=}40$
-(Sec.~\ref{sec:supervision}, Table~\ref{tab:msa}).}"""
+CAP_COST = r"""\caption{Per-slot routing cost in all-or-nothing ($\AoN$) shortest-path passes. $T$ is the measured cold-start count, not the reference budget (Sec.~\ref{sec:complexity}).}"""
 PRE_COST = r""""""
 
 
@@ -222,22 +208,11 @@ def tab_matched():
            else "$%d$ / $%d$" % (iters("iters_warm", sh), iters("iters_cold", sh))
            for sh in shells]
 
-    cap = (r"\caption{Every matched-budget comparison in one place. Budget is counted in "
-           r"\AoN{} passes, the unit that dominates cost at scale; $f$ is one forward pass, "
-           r"which Fig.~\ref{fig:speedup} measures far below a pass. Entries are median "
-           r"recovered fractions of the blind-to-equilibrium gap, paired over the units of a "
-           r"single run set, so no entry is combined across run sets. The two blocks differ "
-           r"in what is held fixed, and the difference matters: the upper block decodes the "
-           r"learned field at the single inherited $\tau=0.2$ while sweeping $\varepsilon$ "
-           r"for the blind split, which Section~\ref{sec:two-causes} shows measures the "
-           r"decoder rather than the price field. The lower block tunes both sides per shell "
-           r"and is the comparison we regard as fair; the setting achieving each entry is "
-           r"given in parentheses. The last row is not a competitor: it reports the warm / "
-           r"cold iteration counts the equilibrium reference itself needs to pass the "
-           r"admissibility test of Section~\ref{sec:s1584}. The $1584$-shell is absent by "
-           r"construction, since that test never passes there and no recovered fraction is "
-           r"defined. A negative entry means the policy is worse than blind shortest path, not "
-           r"merely short of equilibrium.}")
+    cap = (r"\caption{Matched-budget comparison: median recovered fraction, paired within one "
+           r"run set, so no entry is combined across run sets. Budget in \AoN{} passes; $f$ is "
+           r"one forward pass. Upper block: learned field at fixed $\tau=0.2$; lower block: "
+           r"both sides tuned per shell (setting in parentheses). Last row: warm / cold "
+           r"iterations of the reference.}")
 
     return w("tab-matched.tex",
              # ⛔ tabcolsep 4pt lam bang TRAN COT 14pt (do duoc: chu toi x=577, bien 563), va
@@ -298,18 +273,9 @@ def tab_scale():
     t1584 = tim("1584")
     rows.append(r"    OOD & $1584$ & \multicolumn{1}{c}{--$^{\dagger}$} & $%.1f$ & $%.1f\%%$ \\"
                 % (t1584, 100 * t1584 / slot))
-    cap = (r"\caption{Inductive transfer (train on $132$) and inference cost, all measured "
-           r"on one machine in a single run. Recovered fraction of the blind-to-UE gain "
-           r"(mean $\pm$ std) and one-shot GNN routing time as a share of the $%.0f$~s slot. "
-           r"$^{\dagger}$At $1584$ the equilibrium reference does not converge "
-           r"(Section~\ref{sec:s1584}: the price of anarchy stays below one through $320$ "
-           r"MSA iterations), so no recovered fraction is reported there; measured against "
-           r"blind instead, the learned field reaches $%.4f$ and the blind multipath split "
-           r"$%.4f$, and the blind split wins on every seed. We no longer report a speedup "
-           r"against the equilibrium solve: at $1584$ that denominator does not exist, and "
-           r"at the smaller shells it would be taken against a cold-started solver that "
-           r"Section~\ref{sec:warmstart} shows needs only $1$--$11$ iterations when warm "
-           r"started." + POOLED_TRONG + r"}") % (slot, g, e)
+    cap = (r"\caption{Inductive transfer (train on $132$) and inference cost: recovered "
+           r"fraction (mean $\pm$ std) and GNN routing time as a share of the $%.0f$~s slot. "
+           r"$^{\dagger}$No admissible equilibrium reference (Sec.~\ref{sec:c2})." + POOLED_TRONG + r"}") % (slot,)
     return w("tab-scale.tex",
              "\\begin{table}[t]\n  \\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}\n  "
              + cap + "\n  \\label{tab:scale}\n  " + PRE_SCALE
@@ -367,13 +333,9 @@ def tab_msa():
     return w("tab-msa.tex",
              "\\begin{table}[t]\n  \\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}\n"
              "  \\caption{Price of anarchy $\\mathrm{TTT}_{\\mathrm{UE}}/\\mathrm{TTT}_{\\mathrm{SO}}$ "
-             "against MSA iteration count, median over seeds. Values below one are "
-             "impossible and mark a solve that has not converged; bold is the first "
-             "iteration count at which a shell satisfies the constraint. The $1584$-shell "
-             "never does: the gap to one shrinks by about $0.55$ per doubling, so the "
-             "extrapolated requirement exceeds $2500$ iterations. The last row shows why no "
-             "ratio is reported on that shell: its denominator moves by $63\\%$ across the "
-             "ladder and has not settled.}\n"
+             "against MSA iteration count, median over seeds. Values below one mark an "
+             "unconverged solve; bold: first admissible count. Last row: blind/UE on the "
+             "$1584$-shell.}\n"
              "  \\label{tab:msa}\n  \\begin{tabular}{l" + "c" * len(iters) + "}\n"
              "    \\toprule\n    shell & " + " & ".join("$%d$" % i for i in iters)
              + " \\\\\n    \\midrule\n" + "\n".join(out)
