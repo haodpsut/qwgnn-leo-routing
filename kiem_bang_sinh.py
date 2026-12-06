@@ -80,6 +80,8 @@ def nap(ten, paper=None):
     có giá trị là đường dẫn nằm dưới PAPER, và G5 còn tự kiểm là `paper/` không đổi.
     """
     p = os.path.join(EXP, ten)
+    if EXP not in sys.path:          # bo sinh nap module chung (tabnote.py) cung thu muc
+        sys.path.insert(0, EXP)
     spec = importlib.util.spec_from_file_location("bs_" + ten[:-3], p)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)

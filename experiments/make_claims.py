@@ -19,6 +19,7 @@ band is written back into the experiment CSV as a LABEL COLUMN. The label then t
 data, the filter is a plain equality, and a reader opening the CSV can see which rows a headline
 number was computed over without reading any code.
 """
+from tabnote import tach
 import csv
 import io
 import json
@@ -695,17 +696,17 @@ def emit_tables_and_figure():
         m = lambda rs, c: st.median(float(r[c]) for r in rs)
         rows.append(f"{lbl} & {len(f)} & {m(f,'gain_bpr_pct'):.1f} & {m(l,'gain_product_pct'):.1f} & "
                     f"{m(l,'gain_bottleneck_pct'):.1f} & {m(l,'gain_maxmin_pct'):.1f} \\\\")
-    open(os.path.join(PAPER, "tab-feasibility.tex"), "w").write(
+    open(os.path.join(PAPER, "tab-feasibility.tex"), "w").write(tach(
         "% SINH TU repo/experiments/make_claims.py -- DUNG SUA TAY\n"
         "\\begin{table}[t]\n\\centering\\small\n"
-        "\\caption{Congestion-aware advantage as delay reduction (BPR) and as delivered-rate "
-        "increase under three loss models. Rows: bands of the peak offered load under blind "
-        "routing; median over (shell, load, seed).}\n"
+        "\\caption{Congestion-aware advantage as delay and as delivered rate (median).\\TABNOTE "
+        "Delay: BPR travel-time reduction; delivered rate under three loss models. Rows: bands of "
+        "the peak offered load under blind routing; median over (shell, load, seed).}\n"
         "\\label{tab:feasibility}\n"
         "\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\n"
         "offered load & $n$ & delay (\\%) & \\multicolumn{3}{c}{delivered rate (\\%)} \\\\\n"
         "\\cmidrule(l){4-6}\n & & (BPR) & product & bottleneck & max-min \\\\\n\\midrule\n"
-        + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
+        + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"))
 
     TAUS = sorted({k.split("tau")[1] for k in fair[0] if "recovered_gnn_tau" in k}, key=float)
     EPSS = sorted({k.split("eps")[1] for k in fair[0] if "recovered_ecmp_eps" in k}, key=float)
@@ -727,18 +728,18 @@ def emit_tables_and_figure():
         curves.append("\\addplot coordinates {"
                       + " ".join(f"({float(t):g},{mt[t]:.4f})" for t in TAUS)
                       + "};\n\\addlegendentry{" + NICE[sh] + "}")
-    open(os.path.join(PAPER, "tab-fair.tex"), "w").write(
+    open(os.path.join(PAPER, "tab-fair.tex"), "w").write(tach(
         "% SINH TU repo/experiments/make_claims.py -- DUNG SUA TAY\n"
         "\\begin{table}[t]\n\\centering\\small\n"
-        "\\caption{Learned price field against blind multipath spreading, both tuned per "
-        "shell, eight instances each: recovered fraction. Gap: median paired difference; "
+        "\\caption{Learned price field versus blind multipath, both tuned per shell.\\TABNOTE "
+        "Recovered fraction, eight instances per shell. Gap: median paired difference; "
         "$p$: two-sided sign test on wins."
         " \\emph{Pooled:} $264$ summary $\\clm{pooled-w264-fixedtau}$ ($\\clm{pooled-w264-lo}$--$\\clm{pooled-w264-hi}$), Sec.~\\ref{sec:pooled}.}\n"
         "\\label{tab:fair}\n\\begin{tabular}{@{}lrrrrrrrr@{}}\n\\toprule\n"
         "shell & \\multicolumn{3}{c}{learned} & \\multicolumn{2}{c}{blind} & gap & wins & $p$ \\\\\n"
         "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\n"
         " & $\\tau{=}0.2$ & best & $\\tau^\\star$ & best & $\\varepsilon^\\star$ & & & \\\\\n"
-        "\\midrule\n" + "\n".join(body) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
+        "\\midrule\n" + "\n".join(body) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"))
 
     # ⛔ KHONG ghi fig-tau.tex nua (27/08/2026). Ban pgfplots o day va ban PDF do
     # make_r5_figs.py ve tren stylesheet nha cung tro toi paper/fig-tau.tex, nen ban nao
@@ -864,10 +865,10 @@ def main():
     sync_claim_scope()
     emit_macros()
     g = lambda cid: next(c["paper_value"] for c in C if c["id"] == cid)
-    open(OUT_TEX, "w").write(r"""% SINH TU repo/experiments/make_claims.py -- DUNG SUA TAY.
+    open(OUT_TEX, "w").write(tach(r"""% SINH TU repo/experiments/make_claims.py -- DUNG SUA TAY.
 \begin{table}[t]
 \centering\small
-\caption{Headline numbers and their source: median over (shell, seed, slot) units, by run set. Read down a block, not across blocks. $^{\ddagger}$Travel time relative to blind (Sec.~\ref{sec:results}).}
+\caption{Headline numbers and their source (median over units).\TABNOTE Units are (shell, seed, slot); blocks come from different run sets. Read down a block, not across blocks.}
 \label{tab:summary}
 % ⛔ COT NHAN PHAI XUONG DONG DUOC. Voi `l` no khong bao gio xuong dong, nen mot ten
 % run set dai lam CA BANG rong ra va cot gia tri tran sang mang giua (do 27/08: toi
@@ -908,7 +909,7 @@ question & quantity & value \\
 \bottomrule
 \end{tabular}
 \end{table}
-""")
+"""))
     print(f"\n# {len(C)} claim -> paper/claims.json")
     print(f"# bang tom tat -> paper/tab-summary.tex")
     emit_tables_and_figure()

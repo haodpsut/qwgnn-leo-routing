@@ -44,9 +44,9 @@ POOLED_TRONG = (r" \emph{Pooled:} $264$ summary $\clm{pooled-w264-fixedtau}$ "
 POOLED_NGOAI = (r" \emph{Run set:} own seeds, not among the run sets pooled in "
                 r"Sec.~\ref{sec:pooled}.")
 
-CAP_BASELINES = r"""\caption{Total travel time relative to blind (lower is better), mean over $n{=}9$ units per split; run set \texttt{p6\_baselines}. Bold: best deployable policy.}"""
+CAP_BASELINES = r"""\caption{Travel time relative to blind (mean, lower is better).\TABNOTE $n{=}9$ units per split; run set \texttt{p6\_baselines}. Bold: best deployable policy.}"""
 PRE_BASELINES = r"""\setlength{\tabcolsep}{3pt}\footnotesize"""
-CAP_DECODE = r"""\caption{Decoder comparison: travel time relative to blind and recovered fraction, mean $\pm$ std, $n{=}9$ units per split.""" + POOLED_NGOAI + r"}"
+CAP_DECODE = r"""\caption{Single-path versus multipath decoding (mean $\pm$ std).\TABNOTE $n{=}9$ units per split.""" + POOLED_NGOAI + r"}"
 
 
 def rd(n):
@@ -60,15 +60,18 @@ def num(rows, col, flt=None):
     return [float(r[col]) for r in rows if r.get(col) not in (None, "", "nan")]
 
 
+from tabnote import tach
+
+
 def w(name, body):
     p = os.path.join(PAPER, name)
-    open(p, "w").write(HDR + body.rstrip() + "\n")
+    open(p, "w").write(HDR + tach(body).rstrip() + "\n")
     return name
 
 
-CAP_ABLATION = r"""\caption{Operator ablation: recovered fraction, mean $\pm$ std, $n{=}12$.""" + POOLED_NGOAI + r"}"
+CAP_ABLATION = r"""\caption{Operator ablation (recovered fraction, mean $\pm$ std).\TABNOTE $n{=}12$.""" + POOLED_NGOAI + r"}"
 PRE_ABLATION = r""""""
-CAP_COST = r"""\caption{Per-slot routing cost in all-or-nothing ($\AoN$) shortest-path passes. $T$ is the measured cold-start count, not the reference budget (Sec.~\ref{sec:complexity}).}"""
+CAP_COST = r"""\caption{Per-slot routing cost in shortest-path ($\AoN$) passes.\TABNOTE $T$ is the measured cold-start count, not the reference budget (Sec.~\ref{sec:complexity}).}"""
 PRE_COST = r""""""
 
 
@@ -208,8 +211,8 @@ def tab_matched():
            else "$%d$ / $%d$" % (iters("iters_warm", sh), iters("iters_cold", sh))
            for sh in shells]
 
-    cap = (r"\caption{Matched-budget comparison: median recovered fraction, paired within one "
-           r"run set, so no entry is combined across run sets. Budget in \AoN{} passes; $f$ is "
+    cap = (r"\caption{Matched-budget comparison (median recovered fraction).\TABNOTE Paired within "
+           r"one run set, so no entry is combined across run sets. Budget in \AoN{} passes; $f$ is "
            r"one forward pass. Upper block: learned field at fixed $\tau=0.2$; lower block: "
            r"both sides tuned per shell (setting in parentheses). Last row: warm / cold "
            r"iterations of the reference.}")
@@ -273,8 +276,8 @@ def tab_scale():
     t1584 = tim("1584")
     rows.append(r"    OOD & $1584$ & \multicolumn{1}{c}{--$^{\dagger}$} & $%.1f$ & $%.1f\%%$ \\"
                 % (t1584, 100 * t1584 / slot))
-    cap = (r"\caption{Inductive transfer (train on $132$) and inference cost: recovered "
-           r"fraction (mean $\pm$ std) and GNN routing time as a share of the $%.0f$~s slot. "
+    cap = (r"\caption{Inductive transfer from the $132$-shell, and inference cost.\TABNOTE Recovered "
+           r"fraction (mean $\pm$ std); GNN routing time as a share of the $%.0f$~s slot. "
            r"$^{\dagger}$No admissible equilibrium reference (Sec.~\ref{sec:c2})." + POOLED_TRONG + r"}") % (slot,)
     return w("tab-scale.tex",
              "\\begin{table}[t]\n  \\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}\n  "
@@ -333,7 +336,7 @@ def tab_msa():
     return w("tab-msa.tex",
              "\\begin{table}[t]\n  \\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}\n"
              "  \\caption{Price of anarchy $\\mathrm{TTT}_{\\mathrm{UE}}/\\mathrm{TTT}_{\\mathrm{SO}}$ "
-             "against MSA iteration count, median over seeds. Values below one mark an "
+             "against MSA iterations (median over seeds).\\TABNOTE Values below one mark an "
              "unconverged solve; bold: first admissible count. Last row: blind/UE on the "
              "$1584$-shell.}\n"
              "  \\label{tab:msa}\n  \\begin{tabular}{l" + "c" * len(iters) + "}\n"
@@ -426,8 +429,7 @@ def tab_headroom():
     shells = levels
     return w("tab-headroom.tex", r"""\begin{table}[t]
   \centering\footnotesize\setlength{\tabcolsep}{3pt}
-  \caption{Absolute travel time (arbitrary units) of blind versus UE on the $132$-shell
-  as offered load grows, and their ratio. Mean over seeds.}
+  \caption{Travel time of blind versus UE as load grows ($132$-shell, mean).\TABNOTE Arbitrary units; mean over seeds.}
   \label{tab:headroom}
   \begin{tabular}{l%s}
     \toprule

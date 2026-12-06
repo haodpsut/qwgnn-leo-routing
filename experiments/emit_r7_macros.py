@@ -8,6 +8,7 @@ vì chuyện đó.
     python3 experiments/emit_r7_macros.py
     python3 experiments/emit_r7_macros.py --tu-kiem
 """
+from tabnote import tach as tach_ghi_chu
 import argparse
 import csv
 import io
@@ -172,9 +173,9 @@ def main():
     # ---- bang PHU LUC: duong cong day du, theo tung vo, dang MUC ----
     T2 = [r"% SINH TU repo/experiments/emit_r7_macros.py -- DUNG SUA TAY.",
           r"\begin{table}[t]", r"\centering", r"\footnotesize",
-          r"\caption{Stale telemetry by shell: recovered fraction at all ten staleness levels."
-          r" \emph{range}: min--max over the $\rImpSeeds$ units; \emph{wins}: units on which the"
-          r" blind split is ahead. Bold: policy ahead.}",
+          r"\caption{Stale telemetry by shell (median recovered fraction).\TABNOTE All ten staleness"
+          r" levels. \emph{range}: min--max over the $\rImpSeeds$ units; \emph{wins}: units on which"
+          r" the blind split is ahead. Bold: policy ahead.}",
           r"\label{supp:staleshell}",
           r"\begin{tabular}{@{}lrrrrrc@{}}", r"\toprule",
           r"shell & slots & \multicolumn{2}{c}{learned} & \multicolumn{2}{c}{blind}"
@@ -192,7 +193,7 @@ def main():
             T2.append(r"& %g & %s & %.3f--%.3f & %s & %.3f--%.3f & %d/%d \\"
                       % (m, ch, hl, hh, cu_, ul, uh, w, n))
     T2 += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
-    io.open(OUT_T2, "w", encoding="utf-8").write("\n".join(T2))
+    io.open(OUT_T2, "w", encoding="utf-8").write(tach_ghi_chu("\n".join(T2)))
     print("ghi %s (%d muc x 2 vo)" % (os.path.relpath(OUT_T2, ROOT), len(stale_moi)))
 
     # ⛔ CONG: moc mu PHAI bang 0 tuyet doi tren truc nhu cau. Neu khong thi bo do sai.
@@ -213,9 +214,9 @@ def main():
     #    "clean" dat ngay dau de moi muc doc duoc tu mot goc. Truc staleness tach theo VO,
     #    vi hai vo nguoc nhau; duong cong day du o bang phu luc.
     T = [r"\begin{table}[t]", r"\centering", r"\footnotesize",
-         r"\caption{Sensitivity to imperfect network state: recovered fraction, median over"
-         r" $\rImpUnits$ (shell, seed) units ($\rImpSeeds$ seeds per shell for stale"
-         r" telemetry). Bold: policy ahead.}",
+         r"\caption{Sensitivity to imperfect network state (median recovered fraction).\TABNOTE"
+         r" Median over $\rImpUnits$ (shell, seed) units; $\rImpSeeds$ seeds per shell for stale"
+         r" telemetry. Bold: policy ahead.}",
          r"\label{tab:imperfect}",
          r"\begin{tabular}{@{}lrrr@{}}", r"\toprule",
          r"degradation & level & learned & blind \\", r"\midrule",
@@ -244,7 +245,7 @@ def main():
             if m in STALE_BANG_CHINH:
                 T.append(hang(m, h, u))
     T += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
-    io.open(OUT_T, "w", encoding="utf-8").write("\n".join(T))
+    io.open(OUT_T, "w", encoding="utf-8").write(tach_ghi_chu("\n".join(T)))
     print("ghi %s (dang MUC)" % os.path.relpath(OUT_T, ROOT))
     for x in L[1:]:
         print("   " + x)
